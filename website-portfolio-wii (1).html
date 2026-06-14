@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wii's World | Official Website Portfolio</title>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,800;1,400;1,700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #faf6f0;
+            color: #2b2b2b;
+            overflow-x: hidden;
+        }
+
+        /* Navigation Bar */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 10%;
+            background: rgba(250, 246, 240, 0.85);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 107, 129, 0.08);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-weight: 800;
+            font-size: 28px;
+            color: #ff6b81;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #4a4a4a;
+            font-weight: 700;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2.5px;
+            bottom: 0;
+            left: 0;
+            background-color: #ff6b81;
+            transition: width 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .nav-links a:hover {
+            color: #ff6b81;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Slide / Section Styling */
+        section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 10%;
+            position: relative;
+        }
+
+        .container {
+            max-width: 1100px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* Slide 1: Welcome (Hero) */
+        #home {
+            background: linear-gradient(135deg, #fff0f2 0%, #fff9e6 100%);
+            text-align: center;
+        }
+
+        .welcome-card {
+            max-width: 950px;
+            margin: 0 auto;
+            animation: slideUp 1s ease-out;
+        }
+
+        .welcome-card h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            color: #ff6b81;
+            margin-bottom: 30px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .welcome-card p {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-style: italic;
+            color: #383838;
+            line-height: 1.6;
+            font-weight: 700;
+            background: rgba(255, 255, 255, 0.55);
+            padding: 40px;
+            border-radius: 24px;
+            border-left: 6px solid #ff6b81;
+            box-shadow: 0 15px 35px rgba(255, 107, 129, 0.04);
+        }
+
+        /* Slide 2: About Me */
+        #about {
+            background-color: #ffffff;
+        }
+
+        .about-container {
+            background: #fff8f8;
+            padding: 60px;
+            border-radius: 35px;
+            box-shadow: 0 25px 50px rgba(255, 107, 129, 0.06);
+            border: 2px dashed #ffb3be;
+            position: relative;
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .about-container::before {
+            content: '“';
+            position: absolute;
+            top: -10px;
+            left: 50px;
+            font-family: 'Playfair Display', serif;
+            font-size: 120px;
+            color: rgba(255, 107, 129, 0.12);
+            line-height: 1;
+        }
+
+        .about-container h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            color: #ff6b81;
+            margin-bottom: 35px;
+            font-weight: 800;
+        }
+
+        .about-text p {
+            font-size: 1.25rem;
+            line-height: 1.9;
+            color: #444444;
+            margin-bottom: 25px;
+            text-align: justify;
+        }
+
+        .about-text p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight-pink {
+            background: #ffe1e5;
+            color: #d6334a;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-weight: 700;
+        }
+
+        .highlight-yellow {
+            background: #fff0b3;
+            color: #997300;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-weight: 700;
+        }
+
+        /* Slide 3: Contact & Media Sosial */
+        #contact {
+            background: linear-gradient(180deg, #ffffff 0%, #fff4f4 100%);
+            text-align: center;
+        }
+
+        #contact h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.6rem;
+            color: #ff6b81;
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+
+        .contact-subtitle {
+            font-size: 1.25rem;
+            color: #666;
+            margin-bottom: 50px;
+            font-weight: 500;
+        }
+
+        .info-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: center;
+            margin-bottom: 50px;
+        }
+
+        .info-card {
+            background: white;
+            padding: 18px 45px;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            width: 100%;
+            max-width: 480px;
+            transition: all 0.3s ease;
+            border: 1px solid #f2f2f2;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(255, 107, 129, 0.1);
+            border-color: #ffb3be;
+        }
+
+        .info-card i {
+            font-size: 24px;
+            color: #ff6b81;
+        }
+
+        .info-card span {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #3d3d3d;
+        }
+
+        .social-section-title {
+            font-weight: 800;
+            margin-top: 40px;
+            margin-bottom: 25px;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.95rem;
+        }
+
+        .social-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+        }
+
+        .social-icon-btn {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: #4a4a4a;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-decoration: none;
+        }
+
+        .social-icon-btn.whatsapp:hover {
+            background-color: #25D366;
+            color: white;
+            transform: scale(1.15) translateY(-5px);
+            box-shadow: 0 15px 30px rgba(37, 211, 102, 0.3);
+        }
+
+        .social-icon-btn.instagram:hover {
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            color: white;
+            transform: scale(1.15) translateY(-5px);
+            box-shadow: 0 15px 30px rgba(220, 39, 67, 0.3);
+        }
+
+        .social-icon-btn.twitter:hover {
+            background-color: #000000;
+            color: white;
+            transform: scale(1.15) translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Custom Animations */
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive Layout Optimization */
+        @media (max-width: 768px) {
+            nav {
+                padding: 15px 6%;
+            }
+            .nav-links {
+                gap: 20px;
+            }
+            .nav-links a {
+                font-size: 14px;
+            }
+            .welcome-card h1 {
+                font-size: 3.2rem;
+            }
+            .welcome-card p {
+                font-size: 1.4rem;
+                padding: 25px;
+            }
+            .about-container {
+                padding: 40px 25px;
+            }
+            .about-container h2 {
+                font-size: 2.5rem;
+            }
+            .about-text p {
+                font-size: 1.1rem;
+                text-align: left;
+            }
+            #contact h2 {
+                font-size: 2.6rem;
+            }
+            .info-card {
+                padding: 15px 30px;
+            }
+            .info-card span {
+                font-size: 1rem;
+            }
+            .social-icon-btn {
+                width: 60px;
+                height: 60px;
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Navigation Bar -->
+    <nav>
+        <div class="logo">Wii.</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About Me</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Slide 1: Welcome Box -->
+    <section id="home">
+        <div class="container">
+            <div class="welcome-card">
+                <h1>Hay Pretty!!</h1>
+                <p>“SELAMAT DATANG DI DUNIAKU, DI MANA IDE-IDE TIDAK PERNAH BERHENTI BERGERAK, DAN CERITA-CERITA ADA UNTUK DITULIS, BUKAN CUMA DIBACA!”</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 2: About Me Section -->
+    <section id="about">
+        <div class="container">
+            <div class="about-container">
+                <h2>About Me…</h2>
+                <div class="about-text">
+                    <p>Hay Pretty!! I’m <strong>Riana</strong>, atau yang biasa akrab disapa dengan nama <strong>Wii</strong>.</p>
+                    
+                    <p>Kalau harus mendeskripsikan diri saya dalam beberapa kata, saya adalah <span class="highlight-pink">perempuan yang banyak bicara, tidak bisa diam, dan dipenuhi dengan kebiasaan random setiap harinya</span>. Karena bagi saya hidup adalah ruang gerak tanpa batas, saya lebih menyukai langsung beraksi dan bercerita panjang lebar daripada harus duduk manis dalam keheningan.</p>
+                    
+                    <p>Uniknya saya sangat tidak suka jika disuruh membaca, saya justru <span class="highlight-yellow">sangat suka menulis</span>. Karena menulis adalah cara terbaik bagi saya untuk menuangkan segala energi, ide-ide, dan keramaian yang ada di dalam kepala saya menjadi sebuah cerita yang hidup.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 3: Contact & Social Cards -->
+    <section id="contact">
+        <div class="container">
+            <h2>Let's Get in Touch!</h2>
+            <p class="contact-subtitle">Mari terhubung dan buat obrolan seru lewat kontak di bawah ini:</p>
+            
+            <div class="info-cards">
+                <!-- Email Interactive Card -->
+                <a href="mailto:rianaindahpertiwiwi@gmail.com" class="info-card" title="Kirim Email ke Riana">
+                    <i class="fas fa-envelope"></i>
+                    <span>rianaindahpertiwiwi@gmail.com</span>
+                </a>
+                <!-- Phone Interactive Card -->
+                <a href="tel:089508904600" class="info-card" title="Hubungi Nomor Riana">
+                    <i class="fas fa-phone-alt"></i>
+                    <span>0895-0890-4600</span>
+                </a>
+            </div>
+
+            <p class="social-section-title">Sosial Media Resmi</p>
+            <div class="social-buttons">
+                <!-- WhatsApp Dynamic Link -->
+                <a href="https://wa.me/6289508904600" target="_blank" class="social-icon-btn whatsapp" title="Chat di WhatsApp">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+                <!-- Instagram Link -->
+                <a href="https://instagram.com/" target="_blank" class="social-icon-btn instagram" title="Kunjungi Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <!-- Twitter / X Link -->
+                <a href="https://x.com/" target="_blank" class="social-icon-btn twitter" title="Kunjungi Twitter / X">
+                    <i class="fab fa-x-twitter"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>
